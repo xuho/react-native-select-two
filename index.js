@@ -20,6 +20,7 @@ class Select2 extends Component {
         colorTheme: '#16a45f',
         buttonTextStyle: {},
         buttonStyle: {},
+        itemTextStyle: {},
         showSearchBox: true
     }
     state = {
@@ -98,14 +99,14 @@ class Select2 extends Component {
     }
     keyExtractor = (item, idx) => idx.toString();
     renderItem = ({ item, idx }) => {
-        let { colorTheme, isSelectSingle } = this.props;
+        let { colorTheme, isSelectSingle, itemTextStyle } = this.props;
         return (
             <TouchableOpacity
                 key={idx}
                 onPress={() => this.onItemSelected(item, isSelectSingle)}
                 activeOpacity={0.7}
                 style={styles.itemWrapper}>
-                <Text style={[styles.itemText, this.defaultFont]}>
+                <Text style={[styles.itemText, this.defaultFont, itemTextStyle]}>
                     {item.name}
                 </Text>
                 <Icon style={styles.itemIcon}
@@ -315,6 +316,7 @@ Select2.propTypes = {
     selectedTitleStyle: PropTypes.object,
     buttonTextStyle: PropTypes.object,
     buttonStyle: PropTypes.object,
+    itemTextStyle: PropTypes.object,
     title: PropTypes.string,
     onSelect: PropTypes.func,
     onRemoveItem: PropTypes.func,
